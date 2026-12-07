@@ -29,7 +29,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.x'
-          cache: npm
           registry-url: https://registry.npmjs.org/
 
       # Valida a versão para a branch e verifica se ela já foi publicada
@@ -62,17 +61,17 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # Instalando dependências (exatamente as versões do package-lock.json)
+      # Instalando dependências sem exigir lockfile versionado
       - name: Install dependencies
         if: steps.version.outputs.publish == 'true'
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       # Verificando padrão de código
       - name: Lint
         if: steps.version.outputs.publish == 'true'
         run: npm run lint
 
-      # Testes + build (falha se houver erro de tipo nos componentes habilitados)
+      # Build (falha se houver erro de tipo nos componentes habilitados)
       - name: Build
         if: steps.version.outputs.publish == 'true'
         run: npm run build

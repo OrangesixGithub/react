@@ -85,7 +85,7 @@ dist/
   - `"style": "./style.css"`;
   - `"sideEffects": ["*.css"]`, que permite tree-shaking nos consumidores (só o CSS tem efeito colateral).
 - Para mudar um metadado, edite o `package.json` raiz, e não o `build/manifest.ts`.
-- O **`package-lock.json` é versionado.** O CI instala com `npm ci`, e o build usa exatamente as mesmas versões em qualquer máquina.
+- O **`package-lock.json` não é versionado** e está no `.gitignore`. O CI instala com `npm install --no-audit --no-fund`, respeitando os intervalos do `package.json`; as versões resolvidas podem variar entre instalações. O cache integrado do `actions/setup-node` fica desabilitado porque exige um lockfile no repositório.
 
 ## Dependências externas
 
@@ -128,7 +128,7 @@ Para publicar:
 O workflow então:
 - **valida a versão para a branch** e falha se `master` tiver sufixo ou se `beta` não tiver sufixo `-beta.`;
 - **pula a publicação se a versão já estiver publicada no NPM**. Um push sem mudar a versão não publica novamente;
-- instala com `npm ci`, roda `lint` e `build`;
+- instala com `npm install --no-audit --no-fund`, roda `lint` e `build`;
 - publica o `dist/` no NPM com o dist-tag da branch;
 - somente na `master`, cria a tag `<versão>` e o release final no GitHub;
 - na `beta`, encerra após a publicação no NPM, sem criar tag Git nem release no GitHub.
