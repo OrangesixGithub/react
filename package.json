@@ -2,7 +2,7 @@
   "name": "@orangesix/react",
   "private": true,
   "type": "module",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "description": "Biblioteca de components React UI.",
   "keywords": [
     "react",
@@ -60,13 +60,13 @@
     "@stylistic/eslint-plugin": "^6.1.0",
     "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/oxide": "^4.3.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "primereact": "10.9.9",
     "react": "^19.3.1",
@@ -75,7 +75,7 @@
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2"
   },
   "peerDependencies": {
